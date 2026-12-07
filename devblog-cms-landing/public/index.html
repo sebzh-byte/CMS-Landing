@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vinilo CMS · El panel de escritura de Mi dev-blog</title>
+  <meta name="description" content="Vinilo CMS: escribe, guarda borradores y publica notas con evidencias, con API REST, métricas y generación de páginas estáticas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito:wght@500;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#"><span class="vinyl sm"></span><b>Vinilo CMS</b></a>
+    <nav><a href="#funciones">Funciones</a><a href="#como">Cómo funciona</a><a href="#enlaces">Enlaces</a>
+      <a class="btn sm" data-link="cms" data-path="/admin">Entrar al panel</a></nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <span class="pill">Proyecto · Aplicaciones Web</span>
+      <h1>Escribe tu blog como quien pone un disco.</h1>
+      <p>Vinilo CMS es el panel de escritura de <b>Mi dev-blog</b>: redactas en Markdown, subes fotos y videos como evidencia, guardas borradores y publicas con un clic.</p>
+      <div class="btns">
+        <a class="btn" data-link="cms" data-path="/admin">Abrir la consola</a>
+        <a class="btn alt" data-link="blog">Ver el blog</a>
+      </div>
+    </div>
+    <div class="player" aria-hidden="true">
+      <div class="vinyl big"><span>Mi dev-blog</span></div>
+      <div class="arm"></div>
+    </div>
+  </section>
+
+  <section id="funciones" class="wrap">
+    <h2>Todo lo que hace</h2>
+    <div class="features">
+      <article><i>✍️</i><h3>Editor con herramientas</h3><p>Títulos, listas, código, notas, pensamientos y vista previa. Atajo Ctrl + S para guardar.</p></article>
+      <article><i>📸</i><h3>Evidencias</h3><p>Sube fotos y videos, o pega un enlace de YouTube, directo en la nota.</p></article>
+      <article><i>🗂️</i><h3>Borradores y papelera</h3><p>Nada se pierde: lo que borras va a la papelera y lo puedes restaurar.</p></article>
+      <article><i>💬</i><h3>Comentarios</h3><p>Los lectores crean cuenta, comentan, responden y reaccionan con 👍 y 👎.</p></article>
+      <article><i>🔌</i><h3>API REST</h3><p>Notas, cuentas, comentarios y ajustes en JSON, con sesión por token y CORS.</p></article>
+      <article><i>📊</i><h3>Métricas</h3><p>Cuenta las visitas de cada sitio por página, día y origen.</p></article>
+      <article><i>📄</i><h3>Páginas estáticas</h3><p>Convierte el blog completo en HTML listo para publicar en cualquier hosting.</p></article>
+      <article><i>📱</i><h3>Responsivo</h3><p>El panel y el blog funcionan igual en computadora y en celular.</p></article>
+    </div>
+  </section>
+
+  <section id="como" class="wrap">
+    <h2>Cómo funciona</h2>
+    <ol class="steps">
+      <li><b>Escribes</b> en la consola del CMS y guardas como borrador.</li>
+      <li><b>Publicas</b>: la API REST guarda la nota en Upstash Redis.</li>
+      <li><b>El blog</b> la pide a la API y la muestra a tus lectores.</li>
+      <li><b>Las métricas</b> cuentan cada visita y <b>el generador</b> puede exportar todo a HTML estático.</li>
+    </ol>
+  </section>
+
+  <section id="enlaces" class="wrap">
+    <h2>Enlaces del proyecto</h2>
+    <div class="links">
+      <a class="lk" data-link="cms" data-path="/admin"><b>Consola de administración CMS</b><span data-show="cms" data-path="/admin"></span></a>
+      <a class="lk" data-link="cms" data-path="/api/posts"><b>API RESTful del CMS</b><span data-show="cms" data-path="/api/posts"></span></a>
+      <a class="lk" data-link="metricas"><b>API de métricas</b><span data-show="metricas"></span></a>
+      <a class="lk" data-link="generador"><b>API de generación de páginas estáticas</b><span data-show="generador"></span></a>
+      <a class="lk" data-link="blog"><b>Blog dev</b><span data-show="blog"></span></a>
+      <a class="lk" data-link="landing"><b>Landing page</b><span data-show="landing"></span></a>
+    </div>
+  </section>
+
+  <footer>Vinilo CMS · Mi dev-blog · <a data-link="github">GitHub</a></footer>
+
+  <script src="/config.js"></script>
+  <script>
+    // Llena todos los enlaces desde config.js
+    const L = window.LINKS || {};
+    document.querySelectorAll('[data-link]').forEach((a) => {
+      const base = L[a.dataset.link];
+      if (base) a.href = base + (a.dataset.path || '');
+    });
+    document.querySelectorAll('[data-show]').forEach((s) => {
+      const base = L[s.dataset.show];
+      s.textContent = base ? (base + (s.dataset.path || '')).replace(/^https?:\/\//, '') : '';
+    });
+    // Métricas de esta landing
+    if (L.metricas && !L.metricas.includes('TU-')) {
+      const m = document.createElement('script');
+      m.src = L.metricas + '/metrics.js'; m.defer = true; m.dataset.site = 'cms-landing';
+      document.body.appendChild(m);
+    }
+  </script>
+</body>
+</html>

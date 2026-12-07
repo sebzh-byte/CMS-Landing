@@ -1,0 +1,8 @@
+{
+  "name": "devblog-cms-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de Vinilo CMS, el panel de escritura del dev-blog.",
+  "scripts": { "dev": "node dev.js" },
+  "engines": { "node": ">=20" }
+}
